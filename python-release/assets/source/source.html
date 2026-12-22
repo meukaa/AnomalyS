@@ -1,0 +1,80 @@
+<div class="source-entry">
+    <div class="relief north" aria-hidden="true"></div>
+    <div class="relief south" aria-hidden="true"></div>
+    <section class="source-content" aria-labelledby="source-heading">
+        <header>
+            <div class="brand">AnomalyS</div>
+            <p>Найди аномалии во временных рядах</p>
+        </header>
+        <h1 id="source-heading">Выбери источник данных</h1>
+        <div class="panel">
+            <button type="button" class="row primary" data-source="training">
+                <span class="icon" aria-hidden="true"></span>
+                <span class="copy">
+                    <strong>Учебный сценарий</strong>
+                    <small>Тестовый набор данных для проверки методов</small>
+                </span>
+                <span class="arrow" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 12h16m-6-6 6 6-6 6"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="divider" aria-hidden="true"></div>
+            <button class="row secondary" type="button" data-postgres aria-haspopup="dialog">
+                <span class="icon" aria-hidden="true"></span>
+                <span class="copy">
+                    <strong>Своя база PostgreSQL</strong>
+                    <small>Выберите таблицу из своей базы данных</small>
+                </span>
+                <span class="arrow" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M12 5v14"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="divider" aria-hidden="true"></div>
+            <button type="button" class="row file" data-source="file">
+                <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg></span>
+                <span class="copy"><strong>Загрузить файл</strong><small>CSV, JSON или XML без подключения к БД</small></span>
+                <span class="arrow" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 12h16m-6-6 6 6-6 6"/>
+                    </svg>
+                </span>
+            </button>
+        </div>
+    </section>
+    <dialog data-connection aria-labelledby="dialog-title" aria-describedby="hint">
+        <div class="dialog-head">
+            <h2 id="dialog-title">Подключение к PostgreSQL</h2>
+            <button class="close" type="button" aria-label="Закрыть">×</button>
+        </div>
+        <p id="hint">Введи реквизиты подключения к базе.</p>
+        <p data-error role="alert" hidden></p>
+        <form autocomplete="off">
+            <div class="host">
+                <label>Хост<input name="host" value="127.0.0.1" required></label>
+                <label>Порт<input name="port" type="number" value="5432" min="1" max="65535" required></label>
+            </div>
+            <label>Имя базы данных<input name="dbname" required></label>
+            <label>Пользователь<input name="user" required></label>
+            <div class="password-row">
+                <label for="postgres-password">Пароль</label>
+                <div class="password-field">
+                    <input id="postgres-password" name="password" type="password" autocomplete="current-password">
+                    <button class="password-toggle" data-password-toggle type="button" aria-controls="postgres-password"
+                            aria-label="Показать пароль" title="Показать пароль">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/>
+                            <circle cx="12" cy="12" r="2.5"/>
+                            <path class="password-slash" d="M4 20 20 4"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <button class="connection-submit" type="submit">Подключиться →</button>
+        </form>
+    </dialog>
+</div>

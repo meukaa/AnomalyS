@@ -1,0 +1,27 @@
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+font = "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+headingFont = "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+codeFont = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+primaryColor = "#6048DB"
+backgroundColor = "#F5F5FA"
+secondaryBackgroundColor = "#EEEEF7"
+textColor = "#1E2036"
+borderColor = "#DAD9E7"
+dataframeHeaderBackgroundColor = "#F2F1F8"
+showWidgetBorder = true
+baseRadius = "9px"
+buttonRadius = "8px"
+
+[theme.sidebar]
+primaryColor = "#AE9EFF"
+backgroundColor = "#201B39"
+secondaryBackgroundColor = "#302749"
+textColor = "#F5F2FF"
+borderColor = "#463B63"
+
+[server]
+maxUploadSize = 50

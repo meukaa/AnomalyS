@@ -1,0 +1,26 @@
+name: kyrsach
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: kyrsach
+      POSTGRES_USER: vlad
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Сначала запустите python3 start.py}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/create_network_metrics.sql:/docker-entrypoint-initdb.d/01-create.sql:ro
+      - ./sql/import_network_metrics.sql:/docker-entrypoint-initdb.d/02-import.sql:ro
+      - ./data/data.csv:/tmp/network_metrics.csv:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    ports:
+      - "127.0.0.1:5433:5432"
+
+volumes:
+  pgdata:
